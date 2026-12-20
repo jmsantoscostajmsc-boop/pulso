@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulso Motorsport — D1</title>
+<meta name="claude:search" content="Site da Pulso Motorsport para o micro dash automotivo Pulso D1, que lê o OBD2 pela rede CAN e tem entradas para sensores de óleo e combustível. Abas de início, produto com especificações e compatibilidade, manual de instrução, software e atualizações, vídeo de instalação com link para o YouTube e suporte com perguntas frequentes. Visual escuro de motorsport com laranja, letras condensadas inclinadas e fotos das telas do aparelho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#131316;--panel:#1b1b1f;--line:#2c2c31;--ink:#f4f4f5;--mute:#9b9ba1;--acc:#ff4a00;--acc2:#ff7a3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;line-height:1.05;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(32px,6vw,48px);margin-bottom:14px}h3{font-size:24px;font-weight:800;margin:28px 0 8px}
+a{color:var(--acc2)}p{max-width:68ch;margin:.5em 0 1em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;background:var(--acc);color:#fff;font:800 italic 18px 'Barlow Condensed';text-decoration:none;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);border:0;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);clip-path:none}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.mute{color:var(--mute)}.small{font-size:13px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(10,10,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+header img{height:34px;width:auto;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font:700 italic 17px 'Barlow Condensed';padding:10px 12px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
+@media(max-width:760px){header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:4px}nav{width:100%;margin:0 -12px}header img{height:28px}}
+</style>
+<header><div class="wrap">
+  <a href="#inicio" aria-label="Pulso Motorsport, início"><img src="logo.svg" alt="Pulso Motorsport"></a>
+  <nav id="nav">
+    <a href="#inicio">Início</a><a href="#produto">Produto</a><a href="#manual">Manual</a><a href="#software">Software</a><a href="#instalacao">Vídeo de instalação</a><a href="#suporte">Suporte</a>
+  </nav>
+</div></header>
+
+<main>
+
+<!-- ============ INÍCIO ============ -->
+<style>
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.hero::before{content:"";position:absolute;inset:0 -20% 0 52%;background:var(--acc);transform:skewX(-7deg);transform-origin:bottom}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(54px,10vw,112px)}.hero h1 em{color:var(--acc);font-style:inherit}
+.hero .lead{font-size:19px;color:#d6d6d9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.dev{background:#050505;border-radius:18px;padding:16px 16px 26px;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 2px #2a2a2e;transform:rotate(-3deg)}
+.dev img{display:block;width:100%;height:auto;border-radius:4px}
+.dev .tag{display:flex;justify-content:space-between;font:800 italic 14px 'Barlow Condensed';color:#55555b;margin-top:10px;padding:0 4px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:34px}.hero::before{inset:55% -30% 0 -10%;transform:skewY(-7deg)}.dev{transform:rotate(-2deg);margin:10px 8px 0}}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);margin:56px 0}
+.feat div{background:var(--bg2);padding:26px 22px}
+.feat b{display:block;font:900 italic 44px/1 'Barlow Condensed';color:var(--acc);margin-bottom:6px}
+.feat h3{margin:0 0 6px}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.shots figure{flex:0 0 min(78%,420px);scroll-snap-align:start;margin:0}
+.shots img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.shots figcaption{font:700 italic 18px 'Barlow Condensed';margin-top:8px}
+.shots figcaption span{display:block;font:400 14px Barlow;color:var(--mute)}
+.band{background:var(--bg2);border-block:1px solid var(--line);padding:56px 0;margin-top:56px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:20px}}
+ul.check{list-style:none;padding:0;margin:0}ul.check li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+ul.check li::before{content:"";position:absolute;left:0;top:18px;width:16px;height:8px;background:var(--acc);transform:skewX(-20deg)}
+.page{display:none;padding-bottom:70px}.page.on{display:block}
+.ph{padding:48px 0 8px}.ph .k{font:800 italic 16px 'Barlow Condensed';color:var(--acc)}
+.ph h1{font-size:clamp(44px,8vw,80px)}
+</style>
+
+<section class="page" id="p-inicio">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Leia o seu <em>motor.</em></h1>
+      <p class="lead">O Pulso D1 é um micro dash que pluga no OBD2 do seu carro e mostra RPM, pressão de turbo, temperatura e mais em uma tela de 2,4". E ainda lê sensores de óleo e combustível de verdade.</p>
+      <div class="cta"><a class="btn" href="#suporte">Entrar na lista de espera</a><a class="btn o" href="#produto">Ver o produto</a></div>
+    </div>
+    <div class="dev"><img src="tela-shift.png" alt="Tela do Pulso D1 mostrando 6850 RPM em laranja, turbo 1,48 bar e água 92 °C, com o shift light aceso" width="640" height="480"><div class="tag"><span>PULSO D1</span><span>OBD2 · CAN</span></div></div>
+  </div></div>
+
+  <div class="wrap">
+    <div class="feat">
+      <div><b>OBD2</b><h3>Pluga e lê</h3><p class="mute">Conecta na tomada OBD2 e descobre sozinho quais dados o seu carro oferece. Sem cortar fio do chicote.</p></div>
+      <div><b>+2</b><h3>Entradas de sensor</h3><p class="mute">Óleo e combustível com sensores 0,5–4,5 V. Pressão real, que o OBD2 do carro não informa.</p></div>
+      <div><b>3</b><h3>Telas por toque</h3><p class="mute">RPM grande com dois dados, mostrador gigante e diagnóstico. Toque nas laterais para trocar.</p></div>
+    </div>
+
+    <h2>As telas</h2>
+    <div class="shots" id="shots">
+      <figure><img src="tela-rpm.png" alt="Tela de RPM: 5420 RPM, turbo 1,23 bar e água 92 °C" loading="lazy"><figcaption>RPM + 2 dados<span>Shift light de 10 segmentos no topo.</span></figcaption></figure>
+      <figure><img src="tela-turbo.png" alt="Mostrador gigante de turbo marcando −0,85 bar" loading="lazy"><figcaption>Mostrador gigante<span>Toque no centro para escolher o dado.</span></figcaption></figure>
+      <figure><img src="tela-oleo.png" alt="Mostrador gigante de óleo em alerta laranja, 0,8 bar" loading="lazy"><figcaption>Alertas<span>Número em laranja quando sai do limite.</span></figcaption></figure>
+      <figure><img src="tela-boot.png" alt="Tela de abertura com o logo Pulso Motorsport" loading="lazy"><figcaption>Abertura<span>Liga em segundos, junto com o carro.</span></figcaption></figure>
+    </div>
+    <p class="small">Imagens das telas do protótipo em modo de demonstração.</p>
+  </div>
+
+  <div class="band"><div class="wrap two">
+    <div><h2>O que ele mostra</h2><p class="mute">Os dados do OBD2 dependem do carro. O D1 pergunta para a central quais ela fornece e mostra só esses.</p></div>
+    <ul class="check">
+      <li>RPM com shift light</li><li>Pressão de turbo (ou vácuo)</li><li>Temperatura da água e do ar</li><li>Posição da borboleta (TPS) e velocidade</li><li>Tensão da bateria</li><li>Pressão de óleo e de combustível, com sensor opcional</li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ PRODUTO ============ -->
+<style>
+table{width:100%;border-collapse:collapse;margin:6px 0 18px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;width:38%}
+.pins{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:440px;margin:12px 0 6px;padding:16px;background:var(--panel);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+.pins span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 13px 'Barlow Condensed';background:#2a2a2f;color:var(--mute)}
+.pins span.u{background:var(--acc);color:#fff}
+.st{display:inline-block;padding:2px 10px;font:700 italic 14px 'Barlow Condensed';background:#2a2a2f;color:var(--mute)}.st.ok{background:var(--acc);color:#fff}
+</style>
+<section class="page" id="p-produto"><div class="wrap">
+  <div class="ph"><div class="k">PRODUTO</div><h1>Pulso D1</h1></div>
+  <div class="two">
+    <div>
+      <h3>Especificações</h3>
+      <table><tbody>
+        <tr><th>Tela</th><td>2,4" colorida, 320×240, com toque</td></tr>
+        <tr><th>Conexão com o carro</th><td>OBD2 pela rede CAN (ISO 15765-4), 500 kbps</td></tr>
+        <tr><th>Entradas analógicas</th><td>2 sensores 0,5–4,5 V (óleo e combustível), conversor de 16 bits</td></tr>
+        <tr><th>Alimentação</th><td>12 V pelo próprio conector OBD2, com fusível e proteção contra picos</td></tr>
+        <tr><th>Telas</th><td>RPM + 2 dados, mostrador gigante, diagnóstico</td></tr>
+        <tr><th>Atualização</th><td>Pela porta USB-C</td></tr>
+      </tbody></table>
+      <h3>Na caixa</h3>
+      <ul class="check"><li>Pulso D1</li><li>Cabo OBD2</li><li>Suporte para fixar no painel</li><li>Guia rápido</li></ul>
+      <p class="small">Sensores de pressão vendidos à parte. Itens da caixa podem mudar até o lançamento.</p>
+    </div>
+    <div>
+      <h3>Funciona no meu carro?</h3>
+      <p>O D1 funciona em carros que usam a <b>rede CAN</b> no conector OBD2. Na maioria dos carros nacionais isso aparece a partir de 2010–2013, mas varia por marca e modelo.</p>
+      <p><b>Teste rápido:</b> olhe o conector OBD2 do carro (normalmente embaixo do volante). Se houver terminais nos <b>pinos 6 e 14</b>, ele usa CAN.</p>
+      <div class="pins" aria-label="Conector OBD2: pinos 4, 5, 6, 14 e 16 em destaque">
+        <span>1</span><span>2</span><span>3</span><span class="u">4</span><span class="u">5</span><span class="u">6</span><span>7</span><span>8</span>
+        <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="u">14</span><span>15</span><span class="u">16</span>
+      </div>
+      <p class="small">Em laranja, os pinos que o D1 usa: 16 (12 V), 4 e 5 (terra), 6 e 14 (CAN).</p>
+      <h3>Carros testados</h3>
+      <table><tbody>
+        <tr><th>VW Polo TSI 2025</th><td><span class="st">Em teste</span></td></tr>
+        <tr><th>VW Saveiro 2023</th><td><span class="st">Em teste</span></td></tr>
+      </tbody></table>
+      <p class="small">A lista cresce a cada carro testado. Não achou o seu? Fale com o suporte.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ MANUAL ============ -->
+<style>
+.man{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+.toc{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;border-left:2px solid var(--line)}
+.toc a{color:var(--mute);text-decoration:none;padding:6px 14px;font-size:15px}.toc a:hover{color:var(--ink)}
+.man h3{scroll-margin-top:84px;border-top:1px solid var(--line);padding-top:24px}
+.man ol li,.man ul li{margin:.35em 0}
+.dl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--panel);border-left:4px solid var(--acc);padding:18px 20px;margin:18px 0 30px}.dl b{display:block;font:800 italic 22px 'Barlow Condensed'}.dl span{font-size:14px}
+.note{background:#24130a;border-left:4px solid var(--acc);padding:12px 16px;margin:14px 0}
+@media(max-width:860px){.man{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;overflow-x:auto;border:0;gap:4px}.toc a{flex:none;background:var(--panel);padding:8px 12px}}
+</style>
+<section class="page" id="p-manual"><div class="wrap">
+  <div class="ph"><div class="k">MANUAL DE INSTRUÇÃO · VERSÃO PRELIMINAR</div><h1>Como usar o D1</h1></div>
+  <div class="dl"><div><b>Manual completo em PDF</b><span class="mute">Instalação, ligação dos sensores, telas, alertas e solução de problemas · 14 páginas · firmware v0.3</span></div><a class="btn" href="manual-pulso-d1.pdf" target="_blank" rel="noopener">Baixar manual (PDF)</a></div>
+  <div class="man">
+    <nav class="toc" aria-label="Seções do manual">
+      <a href="#m1">1. Antes de instalar</a><a href="#m2">2. Instalação</a><a href="#m3">3. Primeiro uso</a><a href="#m4">4. Navegação</a><a href="#m5">5. Telas</a><a href="#m6">6. Sensores opcionais</a><a href="#m7">7. Alertas e shift light</a><a href="#m8">8. Diagnóstico</a><a href="#m9">9. Problemas comuns</a><a href="#m10">10. Cuidados</a>
+    </nav>
+    <div>
+      <h3 id="m1">1. Antes de instalar</h3>
+      <ul><li>Confira se o seu carro usa rede CAN no OBD2 (pinos 6 e 14, veja a aba Produto).</li><li>Escolha onde o D1 vai ficar: visível, sem tampar instrumentos nem airbag, e onde o cabo não atrapalhe os pedais.</li></ul>
+
+      <h3 id="m2">2. Instalação</h3>
+      <ol>
+        <li>Com o carro desligado, localize a tomada OBD2 (geralmente embaixo do volante, perto da caixa de fusíveis).</li>
+        <li>Fixe o suporte no painel e encaixe o D1.</li>
+        <li>Passe o cabo por trás do acabamento do painel, longe dos pedais e da coluna de direção.</li>
+        <li>Ligue o cabo no D1 e depois na tomada OBD2, até encaixar por completo.</li>
+      </ol>
+      <div class="note">Nunca deixe o cabo solto perto dos pedais. Prenda com abraçadeiras se necessário.</div>
+
+      <h3 id="m3">3. Primeiro uso</h3>
+      <ol>
+        <li>Ligue a ignição. A tela de abertura aparece em poucos segundos.</li>
+        <li>Na primeira vez, o D1 pergunta para a central do carro quais dados ela fornece. Isso leva alguns segundos.</li>
+        <li>Ligue o motor. O RPM deve aparecer na hora.</li>
+      </ol>
+
+      <h3 id="m4">4. Navegação</h3>
+      <table><tbody>
+        <tr><th>Toque no lado esquerdo</th><td>Tela anterior</td></tr>
+        <tr><th>Toque no lado direito</th><td>Próxima tela</td></tr>
+        <tr><th>Toque no centro</th><td>No mostrador gigante, troca o dado mostrado</td></tr>
+      </tbody></table>
+      <p>O D1 lembra a última tela e o último dado escolhido, mesmo depois de desligar.</p>
+
+      <h3 id="m5">5. Telas</h3>
+      <ul>
+        <li><b>RPM + 2 dados:</b> RPM grande, com turbo e temperatura da água embaixo.</li>
+        <li><b>Mostrador gigante:</b> um dado em tela cheia. Opções: RPM, turbo, água, óleo, combustível, MAP, ar, TPS, velocidade e bateria.</li>
+        <li><b>Diagnóstico:</b> estado da comunicação com o carro e dos sensores. Útil para o suporte.</li>
+      </ul>
+
+      <h3 id="m6">6. Sensores opcionais</h3>
+      <p>As entradas aceitam sensores de pressão de 3 fios, com saída de 0,5 a 4,5 V (padrão 150 psi / 10 bar).</p>
+      <table><tbody>
+        <tr><th>Fio +5 V</th><td>Saída 5 V do D1</td></tr>
+        <tr><th>Fio terra</th><td>Terra do D1</td></tr>
+        <tr><th>Fio de sinal</th><td>Entrada 1 (óleo) ou entrada 2 (combustível)</td></tr>
+      </tbody></table>
+      <p>Sem sensor ligado, o dado aparece como “--”. É normal.</p>
+      <div class="note">A instalação do sensor no motor (rosca, adaptador, vedação) deve ser feita por um mecânico ou preparador. Um vazamento de óleo ou combustível é perigoso.</div>
+
+      <h3 id="m7">7. Alertas e shift light</h3>
+      <ul>
+        <li><b>Shift light:</b> os segmentos do topo acendem conforme o RPM sobe e ficam laranja perto do corte.</li>
+        <li><b>Água:</b> o número fica laranja acima de 105 °C.</li>
+        <li><b>Óleo:</b> alerta abaixo de 1,0 bar com o motor acima de 1200 RPM.</li>
+        <li><b>Combustível:</b> alerta abaixo de 2,5 bar.</li>
+      </ul>
+      <p class="small">Valores de fábrica desta versão. Os ajustes pelo usuário chegam numa próxima atualização.</p>
+
+      <h3 id="m8">8. Diagnóstico</h3>
+      <p>Na terceira tela aparecem o estado da rede CAN, os quadros recebidos, os dados descobertos e as tensões dos sensores. Se precisar de suporte, tire uma foto dessa tela e mande junto com o modelo e o ano do carro.</p>
+
+      <h3 id="m9">9. Problemas comuns</h3>
+      <table><tbody>
+        <tr><th>Tela acende, mas mostra “SEM DADOS”</th><td>Ignição desligada, cabo mal encaixado ou carro sem rede CAN no OBD2.</td></tr>
+        <tr><th>Óleo ou combustível com “--”</th><td>Sensor não ligado, fio solto ou sensor fora da faixa 0,5–4,5 V.</td></tr>
+        <tr><th>Turbo não passa de ~1,5 bar</th><td>Limite do dado padrão do OBD2 em alguns carros. Será tratado em atualização.</td></tr>
+        <tr><th>Tela não acende</th><td>Confira o encaixe do cabo e o fusível da tomada do carro.</td></tr>
+      </tbody></table>
+
+      <h3 id="m10">10. Cuidados</h3>
+      <ul>
+        <li>Não mexa no D1 com o carro em movimento.</li>
+        <li>A tomada OBD2 tem energia mesmo com o carro desligado. Nesta versão, desconecte o D1 se o carro for ficar vários dias parado.</li>
+        <li>Não use o D1 ligado ao computador pelo USB-C enquanto estiver plugado no carro.</li>
+        <li>Evite deixar o aparelho exposto ao sol direto por longos períodos.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ SOFTWARE ============ -->
+<style>
+.rel{border-left:3px solid var(--line);padding:4px 0 4px 20px;margin:18px 0}.rel.cur{border-color:var(--acc)}
+.rel h3{margin:0 0 4px}.rel .d{font:700 italic 15px 'Barlow Condensed';color:var(--mute)}
+.studio{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;background:var(--panel);border-left:4px solid var(--acc);padding:22px 24px;margin:18px 0 10px}
+.studio b{display:block;font:800 italic 26px 'Barlow Condensed'}
+.studio p{margin:.3em 0}
+.studio .mute{font-size:14px}
+.btn.off{background:#3a3a40;color:#b5b5ba;pointer-events:none}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:12px 0 12px 54px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:38px;height:32px;display:grid;place-items:center;background:var(--acc);color:#fff;font:900 italic 20px 'Barlow Condensed';clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+</style>
+<section class="page" id="p-software"><div class="wrap">
+  <div class="ph"><div class="k">SOFTWARE</div><h1>Pulso D1 Studio e firmware</h1></div>
+  <div class="studio">
+    <div class="sinfo">
+      <b>Pulso D1 Studio para Windows</b>
+      <p>Programa para computador: veja os dados do motor ao vivo e configure as telas, o shift light, os alertas e os sensores do D1 pelo cabo USB.</p>
+      <span class="mute">Versão 0.7.1 · Windows 10 e 11 (64 bits) · 104 MB · atualiza sozinho</span>
+    </div>
+    <a class="btn" id="dlWin" href="#software">Baixar para Windows</a>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Versões</h3>
+      <div class="rel cur"><span class="d">ATUAL · BETA</span><h3>v0.7</h3><p class="mute">Lambda pelo OBD (real com sonda de banda larga, aproximada com sonda comum) e Studio com atualização automática.</p></div>
+      <div class="rel"><span class="d">BETA</span><h3>v0.6</h3><p class="mute">Leitura e apagamento das falhas do motor (luz da injeção) e filtro de CAN para carros com rede muito movimentada.</p></div>
+      <div class="rel"><span class="d">BETA</span><h3>v0.5</h3><p class="mute">Visual novo e neutro, até 4 telas configuráveis (1 gigante, 1 grande + 2 ou 4 dados), conta-giro opcional em cada tela, menu de configurações no próprio D1 e leitura correta em carros automáticos.</p></div>
+      <div class="rel"><span class="d">BETA</span><h3>v0.4</h3><p class="mute">Conexão com o Pulso D1 Studio pelo USB: dados ao vivo e configuração salva no D1.</p></div>
+      <div class="rel"><span class="d">BETA</span><h3>v0.3</h3><p class="mute">Leitura real dos sensores de óleo e combustível e modo demonstração separado para rede CAN e sensores.</p></div>
+      <div class="rel"><span class="d">BETA</span><h3>v0.2</h3><p class="mute">Novo visual, três telas com troca por toque, mostrador gigante com 10 dados, memória da última tela.</p></div>
+      <div class="rel"><span class="d">BETA</span><h3>v0.1</h3><p class="mute">Primeira versão: leitura OBD2, descoberta automática de dados, shift light e tela de diagnóstico.</p></div>
+    </div>
+    <div>
+      <h3>Como instalar o Pulso D1 Studio</h3>
+      <ol class="steps">
+        <li>Baixe e abra o instalador <b>Pulso-D1-Studio-Setup</b>.</li>
+        <li>Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</li>
+        <li>Siga o instalador. O atalho aparece na área de trabalho.</li>
+        <li>Ligue o D1 no computador com o cabo USB-C e clique em <b>Conectar</b>.</li>
+      </ol>
+      <h3>Como atualizar o firmware</h3>
+      <ol class="steps">
+        <li>Tire o D1 do carro. Nunca atualize com ele plugado no OBD2.</li>
+        <li>Baixe o arquivo de atualização nesta página.</li>
+        <li>Ligue o D1 no computador com um cabo USB-C.</li>
+        <li>Abra o atualizador e siga as instruções na tela.</li>
+        <li>Quando terminar, o D1 reinicia sozinho. Confira a versão na tela de diagnóstico.</li>
+      </ol>
+      <div class="note">Os arquivos de atualização e o atualizador ficam disponíveis aqui no lançamento.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ VÍDEO DE INSTALAÇÃO ============ -->
+<style>
+.vid{position:relative;aspect-ratio:16/9;background:#000 url(tela-rpm.png) center/42% no-repeat;display:grid;place-items:center;border:1px solid var(--line);overflow:hidden}
+.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.35))}
+.vid div{position:relative;text-align:center}
+.play{width:84px;height:84px;margin:0 auto 12px;background:var(--acc);clip-path:polygon(12% 0,100% 50%,12% 100%)}
+.vid b{font:900 italic 28px 'Barlow Condensed'}
+.yt{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--panel);padding:20px 22px;margin-top:22px}
+.yt .ico{width:56px;height:40px;background:#ff0033;border-radius:10px;display:grid;place-items:center;flex:none}
+.yt .ico i{width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.yt p{margin:0;flex:1 1 220px}
+</style>
+<section class="page" id="p-instalacao"><div class="wrap">
+  <div class="ph"><div class="k">VÍDEO DE INSTALAÇÃO</div><h1>Instale em 5 minutos</h1></div>
+  <div class="vid" role="img" aria-label="Espaço do vídeo de instalação"><div><div class="play"></div><b>Vídeo em produção</b><p class="mute" style="margin:4px auto 0">Assim que estiver pronto, ele aparece aqui.</p></div></div>
+  <h3>Resumo do vídeo</h3>
+  <ol class="steps">
+    <li>Encontre a tomada OBD2 embaixo do volante.</li>
+    <li>Fixe o suporte e o D1 no painel.</li>
+    <li>Passe o cabo escondido, longe dos pedais.</li>
+    <li>Plugue no OBD2, ligue a ignição e pronto.</li>
+  </ol>
+  <div class="yt"><span class="ico"><i></i></span><p><b>Canal Pulso Motorsport no YouTube</b><br><span class="mute">Instalação, testes em carros e novidades.</span></p><a class="btn" href="https://www.youtube.com/@pulsomotorsport">Abrir o canal</a></div>
+  <p class="small">Endereço do canal de exemplo: troque pelo oficial quando ele for criado.</p>
+</div></section>
+
+<!-- ============ SUPORTE ============ -->
+<style>
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font:700 italic 20px 'Barlow Condensed';padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--acc);font-size:26px;line-height:1}details[open] summary::after{content:"−"}
+.ct{display:grid;gap:2px;background:var(--line)}.ct div{background:var(--bg2);padding:18px 20px}.ct b{display:block;font:800 italic 22px 'Barlow Condensed'}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}input{flex:1 1 220px;min-height:46px;font:16px Barlow;padding:0 14px;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+#ok{display:none;color:var(--acc2);margin-top:10px}
+</style>
+<section class="page" id="p-suporte"><div class="wrap">
+  <div class="ph"><div class="k">SUPORTE</div><h1>Fale com a Pulso</h1></div>
+  <div class="two">
+    <div>
+      <h3>Perguntas frequentes</h3>
+      <details><summary>Funciona no meu carro?</summary><p>Se o conector OBD2 tiver terminais nos pinos 6 e 14, o carro usa rede CAN e o D1 deve funcionar. Veja a lista de carros testados na aba Produto.</p></details>
+      <details><summary>Pode estragar o carro ou a central?</summary><p>O D1 só pede informações pela tomada de diagnóstico, do mesmo jeito que um scanner. Ele não altera nada na central.</p></details>
+      <details><summary>Num carro antigo, sem CAN, o que acontece?</summary><p>A tela acende, mas não recebe dados. As entradas de óleo e combustível continuam funcionando com sensores.</p></details>
+      <details><summary>Preciso de sensores para usar?</summary><p>Não. Os sensores de óleo e combustível são opcionais. Sem eles, o D1 mostra os dados do OBD2.</p></details>
+      <details><summary>Descarrega a bateria?</summary><p>A tomada OBD2 tem energia com o carro desligado. Nesta versão, desconecte se o carro for ficar parado por vários dias.</p></details>
+      <details><summary>Tem garantia?</summary><p>Sim. Prazo e condições serão divulgados no lançamento.</p></details>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <div class="ct">
+        <div><b>WhatsApp</b><span class="mute">(11) 90000-0000</span></div>
+        <div><b>Instagram</b><span class="mute">@pulsomotorsport</span></div>
+        <div><b>E-mail</b><span class="mute">contato@pulsomotorsport.com.br</span></div>
+      </div>
+      <p class="small">Contatos de exemplo: troque pelos oficiais.</p>
+      <h3>Lista de espera</h3>
+      <p class="mute">Deixe seu e-mail e seja avisado do lançamento.</p>
+      <form id="wl"><input type="email" id="em" required placeholder="seu@email.com" aria-label="Seu e-mail"><button class="btn" type="submit">Quero ser avisado</button></form>
+      <p id="ok">Formulário de demonstração: o cadastro ainda não é enviado. Ele passa a funcionar quando o site for publicado oficialmente.</p>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<style>footer{border-top:1px solid var(--line);padding:34px 0;background:var(--bg2)}footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}footer img{height:30px}footer a{color:var(--mute);text-decoration:none;margin-right:16px}</style>
+<footer><div class="wrap">
+  <img src="logo.svg" alt="Pulso Motorsport">
+  <div><a href="#produto">Produto</a><a href="#manual">Manual</a><a href="#software">Software</a><a href="#suporte">Suporte</a></div>
+  <span class="small">© 2026 Pulso Motorsport</span>
+</div></footer>
+
+<script>
+{
+  const DOWNLOAD_WIN = 'https://github.com/jmsantoscostajmsc-boop/pulso-studio/releases/latest';   // endereco do instalador .exe (GitHub Releases, Google Drive...)
+  const dl=document.getElementById('dlWin');
+  if (DOWNLOAD_WIN) { dl.href=DOWNLOAD_WIN; dl.target='_blank'; dl.rel='noopener'; } else { dl.textContent='Download em breve'; dl.classList.add('off'); dl.removeAttribute('href'); }
+  const views=['inicio','produto','manual','software','instalacao','suporte'];
+  const mIds=['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'];
+  function route(){
+    let h=location.hash.slice(1)||'inicio', anchor=null;
+    if(mIds.includes(h)){anchor=h;h='manual';}
+    if(!views.includes(h))h='inicio';
+    for(const v of views)document.getElementById('p-'+v).classList.toggle('on',v===h);
+    for(const a of document.querySelectorAll('#nav a')){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+    if(anchor)document.getElementById(anchor).scrollIntoView();else window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',route);route();
+  const f=document.getElementById('wl');
+  f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';});
+}
+</script>
+</body>
+</html>
