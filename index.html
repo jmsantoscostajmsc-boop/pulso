@@ -38,7 +38,7 @@ nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
 <header><div class="wrap">
   <a href="#inicio" aria-label="Pulso Motorsport, início"><img src="logo.svg" alt="Pulso Motorsport"></a>
   <nav id="nav">
-    <a href="#inicio">Início</a><a href="#produto">Produto</a><a href="#manual">Manual</a><a href="#software">Software</a><a href="#instalacao">Vídeo de instalação</a><a href="#suporte">Suporte</a>
+    <a href="#inicio">Início</a><a href="#produto">Produto</a><a href="#manual">Manual</a><a href="#software">Software</a><a href="#instalacao">Vídeo</a><a href="#suporte">Suporte</a>
   </nav>
 </div></header>
 
@@ -309,6 +309,7 @@ table{width:100%;border-collapse:collapse;margin:6px 0 18px}th,td{text-align:lef
 .vid::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.35))}
 .vid div{position:relative;text-align:center}
 .play{width:84px;height:84px;margin:0 auto 12px;background:var(--acc);clip-path:polygon(12% 0,100% 50%,12% 100%)}
+.vidp{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
 .vid b{font:900 italic 28px 'Barlow Condensed'}
 .yt{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--panel);padding:20px 22px;margin-top:22px}
 .yt .ico{width:56px;height:40px;background:#ff0033;border-radius:10px;display:grid;place-items:center;flex:none}
@@ -316,9 +317,9 @@ table{width:100%;border-collapse:collapse;margin:6px 0 18px}th,td{text-align:lef
 .yt p{margin:0;flex:1 1 220px}
 </style>
 <section class="page" id="p-instalacao"><div class="wrap">
-  <div class="ph"><div class="k">VÍDEO DE INSTALAÇÃO</div><h1>Instale em 5 minutos</h1></div>
-  <div class="vid" role="img" aria-label="Espaço do vídeo de instalação"><div><div class="play"></div><b>Vídeo em produção</b><p class="mute" style="margin:4px auto 0">Assim que estiver pronto, ele aparece aqui.</p></div></div>
-  <h3>Resumo do vídeo</h3>
+  <div class="ph"><div class="k">VÍDEO</div><h1>Conheça o Pulso D1</h1></div>
+  <video class="vidp" controls playsinline preload="metadata" poster="pulso-d1-comercial.jpg"><source src="pulso-d1-comercial.mp4" type="video/mp4">Seu navegador não conseguiu abrir o vídeo.</video>
+  <h3>Como instalar</h3>
   <ol class="steps">
     <li>Encontre a tomada OBD2 embaixo do volante.</li>
     <li>Fixe o suporte e o D1 no painel.</li>
