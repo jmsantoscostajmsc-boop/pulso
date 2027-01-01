@@ -267,7 +267,7 @@ table{width:100%;border-collapse:collapse;margin:6px 0 18px}th,td{text-align:lef
     <div class="sinfo">
       <b>Pulso D1 Studio para Windows</b>
       <p>Programa para computador: veja os dados do motor ao vivo e configure as telas, o shift light, os alertas e os sensores do D1 pelo cabo USB.</p>
-      <span class="mute">Versão 0.7.1 · Windows 10 e 11 (64 bits) · 104 MB · atualiza sozinho</span>
+      <span class="mute" id="dlInfo">Versão 0.8.2 · Windows 10 e 11 (64 bits) · 103 MB · atualiza sozinho</span>
     </div>
     <a class="btn" id="dlWin" href="#software">Baixar para Windows</a>
   </div>
@@ -377,9 +377,18 @@ form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}input{flex:1 1 220px;m
 
 <script>
 {
-  const DOWNLOAD_WIN = 'https://github.com/jmsantoscostajmsc-boop/pulso-studio/releases/latest';   // endereco do instalador .exe (GitHub Releases, Google Drive...)
-  const dl=document.getElementById('dlWin');
-  if (DOWNLOAD_WIN) { dl.href=DOWNLOAD_WIN; dl.target='_blank'; dl.rel='noopener'; } else { dl.textContent='Download em breve'; dl.classList.add('off'); dl.removeAttribute('href'); }
+  // Botão de download: baixa o instalador direto, sem abrir a página do GitHub.
+  // Procura a versão mais recente publicada; se não conseguir, usa a última conhecida.
+  const REPO='jmsantoscostajmsc-boop/pulso-studio';
+  const dl=document.getElementById('dlWin'), info=document.getElementById('dlInfo');
+  dl.href='https://github.com/'+REPO+'/releases/download/v0.8.2/Pulso-D1-Studio-Setup-0.8.2.exe';
+  dl.setAttribute('download','');
+  fetch('https://api.github.com/repos/'+REPO+'/releases/latest').then(r=>r.ok?r.json():null).then(rel=>{
+    const a=rel&&(rel.assets||[]).find(x=>/\.exe$/i.test(x.name)); if(!a)return;
+    dl.href=a.browser_download_url;
+    info.textContent='Versão '+rel.tag_name.replace(/^v/,'')+' · Windows 10 e 11 (64 bits) · '+Math.round(a.size/1048576)+' MB · atualiza sozinho';
+  }).catch(()=>{});
+  dl.addEventListener('click',()=>{setTimeout(()=>{dl.textContent='Download iniciado ✓';},300);setTimeout(()=>{dl.textContent='Baixar para Windows';},6000);});
   const views=['inicio','produto','manual','software','instalacao','suporte'];
   const mIds=['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'];
   function route(){
